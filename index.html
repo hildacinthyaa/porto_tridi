@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilda Cinthyariani | Software Engineering Lecturer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #F4F1EA;
+            --ink-black: #1A1A1A;
+            --news-red: #CC0000;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink-black);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .serif-bold { font-family: 'Playfair Display', serif; font-weight: 900; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Newsprint Borders */
+        .border-ink { border: 2px solid var(--ink-black); }
+        .border-b-ink { border-bottom: 2px solid var(--ink-black); }
+        .border-t-ink { border-top: 4px double var(--ink-black); }
+
+        /* Parallax Container */
+        #hero-canvas-container {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        canvas {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: contrast(1.1) grayscale(1);
+        }
+
+        .scroll-spacer {
+            height: 400vh;
+        }
+
+        /* Loading Overlay */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-paper);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .halftone-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: radial-gradient(var(--ink-black) 0.5px, transparent 0.5px);
+            background-size: 3px 3px;
+            opacity: 0.03;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="halftone-overlay"></div>
+
+    <div id="loader">
+        <h2 class="serif-bold text-4xl mb-4">EDISI TERBARU</h2>
+        <div class="w-64 h-1 bg-gray-300 relative overflow-hidden">
+            <div id="load-bar" class="absolute h-full bg-black transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="mono mt-2 text-sm uppercase">Mengunduh Arsip Digital...</p>
+    </div>
+
+    <header class="border-b-ink py-4 px-6 flex justify-between items-center bg-[#F4F1EA] z-40 relative">
+        <div class="flex flex-col">
+            <span class="serif-bold text-2xl leading-none">THE PORTFOLIO GAZETTE</span>
+            <span class="mono text-[10px] uppercase">Volume 1.0 • Hilda Cinthyariani • Software Engineering</span>
+        </div>
+        <div class="hidden md:block text-right">
+            <span class="mono text-xs uppercase font-bold">Terbitan: 15 Februari 2026</span>
+        </div>
+    </header>
+
+    <section class="relative">
+        <div id="hero-canvas-container">
+            <div class="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none text-center">
+                <h1 id="hero-title" class="serif-bold text-6xl md:text-[10rem] leading-none mix-blend-difference text-white">
+                    HILDA<br>CINTHYARIANI
+                </h1>
+                <p class="mono bg-black text-white px-4 py-1 mt-4 text-sm md:text-xl">DOSEN SOFTWARE ENGINEERING • MAGISTER KOMPUTER</p>
+            </div>
+            <canvas id="parallax-canvas"></canvas>
+        </div>
+        <div class="scroll-spacer"></div>
+    </section>
+
+    <main class="relative z-30 bg-[#F4F1EA] border-t-ink p-6 md:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 border-b-ink pb-12">
+            <div class="md:col-span-2">
+                <h2 class="serif-bold text-5xl mb-6 italic border-b-2 border-black inline-block">Visi Akademis</h2>
+                <p class="first-letter text-lg leading-relaxed text-justify">
+                    Hilda Cinthyariani adalah seorang pendidik dan praktisi teknologi yang berfokus pada pengembangan sistem perangkat lunak yang skalabel dan efisien. Lulusan Magister Komputer dari Universitas Pamulang, beliau mendedikasikan karirnya untuk menjembatani kesenjangan antara teori akademis dan implementasi industri dalam rekayasa perangkat lunak.
+                </p>
+            </div>
+            <div class="border-l-0 md:border-l-2 border-black pl-0 md:pl-8">
+                <h3 class="serif-bold text-2xl mb-4 underline">Pendidikan Terakhir</h3>
+                <div class="mb-4">
+                    <p class="font-bold text-lg">Magister Komputer (M.Kom)</p>
+                    <p class="mono text-sm">Universitas Pamulang</p>
+                    <p class="text-xs italic">Fokus: Software Architecture & Data Analysis</p>
+                </div>
+                <div class="p-4 bg-black text-white mono text-xs">
+                    "Teknologi bukan sekadar alat, melainkan bahasa untuk memecahkan masalah kemanusiaan."
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-3">
+                <h2 class="serif-bold text-4xl mb-8 uppercase tracking-tighter bg-black text-white px-4 py-2 inline-block">Riwayat Pengalaman</h2>
+                <div class="space-y-12">
+                    <article class="border-b border-black pb-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="serif-bold text-3xl">Dosen Tetap Software Engineering</h3>
+                            <span class="mono text-sm bg-gray-200 px-2">2021 — SEKARANG</span>
+                        </div>
+                        <ul class="list-disc ml-5 mono text-sm space-y-2">
+                            <li>Mengampu mata kuliah Rekayasa Perangkat Lunak, Basis Data, dan Arsitektur Sistem.</li>
+                            <li>Melakukan penelitian berkala di bidang optimasi algoritma.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+            <div class="border-ink p-4">
+                <h2 class="serif-bold text-xl mb-4 text-center border-b-2 border-black pb-2 uppercase italic">Keahlian Teknis</h2>
+                <div class="space-y-6 text-sm">
+                    <div>
+                        <p class="font-bold border-b border-black mb-1">PROGRAMMING</p>
+                        <p class="mono uppercase">JavaScript (ES6+), Python, Java, SQL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-20 border-t-4 border-black pt-8 flex flex-col md:flex-row justify-between items-end gap-6">
+            <div class="max-w-xs">
+                <p class="mono text-[10px] leading-tight mb-4">Semua hak cipta dilindungi. © 2026 Hilda Cinthyariani Gazette.</p>
+            </div>
+            <div class="text-right">
+                <p class="serif-bold text-8xl opacity-10 leading-none">H.C.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const canvas = document.getElementById("parallax-canvas");
+        const context = canvas.getContext("2d");
+        const loadBar = document.getElementById("load-bar");
+        const loader = document.getElementById("loader");
+        const heroTitle = document.getElementById("hero-title");
+
+        const frameCount = 72;
+        const currentFrame = index => (
+            `https://wvyhdvhskjpysgbopgbs.supabase.co/storage/v1/object/public/tridiii/frame_${index.toString().padStart(2, '0')}_delay-0.042s.webp`
+        );
+
+        const images = [];
+        let loadedCount = 0;
+        let isReady = false;
+
+        function render(index) {
+            const img = images[index];
+            // Validasi krusial: pastikan image objek ada, sudah terload sempurna, dan tidak broken
+            if (!img || !img.complete || img.naturalWidth === 0) return;
+
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+            const x = (canvas.width / 2) - (img.width / 2) * scale;
+            const y = (canvas.height / 2) - (img.height / 2) * scale;
+            
+            try {
+                context.drawImage(img, x, y, img.width * scale, img.height * scale);
+            } catch (e) {
+                console.error("Gagal menggambar frame:", index, e);
+            }
+        }
+
+        // Preload logic yang lebih aman
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.onload = () => {
+                loadedCount++;
+                let progress = Math.round((loadedCount / frameCount) * 100);
+                loadBar.style.width = progress + "%";
+                
+                if (loadedCount === frameCount) {
+                    isReady = true;
+                    setTimeout(() => {
+                        loader.style.opacity = "0";
+                        setTimeout(() => loader.style.display = "none", 500);
+                        render(0);
+                    }, 300);
+                }
+            };
+            img.onerror = () => {
+                console.warn(`Gagal memuat frame ${i}, melewati...`);
+                loadedCount++; // Tetap lanjut agar loader selesai
+            };
+            img.src = currentFrame(i);
+            images.push(img);
+        }
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            if (isReady) render(Math.floor((window.pageYOffset / (document.body.scrollHeight - window.innerHeight)) * frameCount) || 0);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener("scroll", () => {
+            if (!isReady) return;
+
+            const scrollTop = window.pageYOffset;
+            const heroSectionHeight = document.querySelector('.scroll-spacer').offsetHeight;
+            const scrollFraction = Math.min(scrollTop / heroSectionHeight, 1);
+            
+            const frameIndex = Math.min(
+                frameCount - 1,
+                Math.floor(scrollFraction * frameCount)
+            );
+
+            requestAnimationFrame(() => {
+                render(frameIndex);
+                // Efek parallax teks
+                const titleY = scrollTop * 0.4;
+                heroTitle.style.transform = `translateY(${titleY}px)`;
+                heroTitle.style.opacity = 1 - (scrollFraction * 1.8);
+            });
+        });
+
+    </script>
+</body>
+</html>
